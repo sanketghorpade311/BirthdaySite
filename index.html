@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Puzzle Challenge 🎉</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ==================== HOME PAGE ==================== -->
+    <div id="homePage" class="page visible">
+      <div class="card">
+        <h1>🎂 Birthday Puzzle Challenge</h1>
+        <p
+          style="
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            margin-bottom: 32px;
+          "
+        >
+          Solve all the puzzles to unlock your surprise!
+        </p>
+        <button id="startBtn" class="btn btn--primary">Let's Begin</button>
+      </div>
+    </div>
+
+    <!-- ==================== GAME SELECTION PAGE ==================== -->
+    <div id="gameSelectionPage" class="page hidden">
+      <div class="card">
+        <h2 style="color: var(--color-primary); margin-bottom: 24px">
+          Choose Your Game
+        </h2>
+        <p style="margin-bottom: 32px">
+          Complete all games to collect your numbers!
+        </p>
+
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 400px;
+            margin: 0 auto;
+          "
+        >
+          <button id="selectIncoherentBtn" class="btn btn--primary">
+            🗣️ Incoherent
+            <span
+              id="incoherentStatus"
+              style="font-size: 14px; margin-left: 10px"
+            ></span>
+          </button>
+
+          <button id="selectCrosswordBtn" class="btn btn--primary">
+            📝 Crossword
+            <span
+              id="crosswordStatus"
+              style="font-size: 14px; margin-left: 10px"
+            ></span>
+          </button>
+
+          <button id="selectEmojiBtn" class="btn btn--primary">
+            🎴 Emoji Flip
+            <span
+              id="emojiStatus"
+              style="font-size: 14px; margin-left: 10px"
+            ></span>
+          </button>
+
+          <button id="selectWordSearchBtn" class="btn btn--primary">
+            🔍 Word Search
+            <span
+              id="wordSearchStatus"
+              style="font-size: 14px; margin-left: 10px"
+            ></span>
+          </button>
+        </div>
+
+        <div
+          style="
+            margin-top: 32px;
+            padding: 16px;
+            background: var(--color-bg-1);
+            border-radius: 12px;
+          "
+        >
+          <p style="font-weight: 600">
+            Numbers Collected: <span id="numbersCount">0/4</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== INCOHERENT GAME PAGE ==================== -->
+    <div id="incoherentPage" class="page game-page hidden">
+      <div class="card">
+        <div class="progress" id="gameProgress">Puzzle 1 of 2</div>
+        <div class="instructions">
+          🗣️ Say the jumbled phrase out loud - it will sound like a real phrase!
+        </div>
+        <div class="puzzle-phrase" id="puzzlePhrase">Kaarl sbrg elephun</div>
+
+        <div class="input-group">
+          <input
+            type="text"
+            id="answerInput"
+            class="form-input"
+            placeholder="Type your answer here..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="button-group">
+          <button id="submitBtn" class="btn btn--primary">Submit</button>
+          <button id="hintBtn" class="btn btn--secondary btn--small">
+            Hint
+          </button>
+        </div>
+
+        <div id="hintContainer" class="hint hidden"></div>
+        <div id="feedback" class="feedback hidden"></div>
+        <button id="nextBtn" class="btn btn--secondary hidden">
+          Next Puzzle
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== CROSSWORD GAME PAGE ==================== -->
+    <div id="crosswordPage" class="page game-page hidden">
+      <div class="card">
+        <div class="instructions">📝 Fill in the crossword puzzle!</div>
+        <div class="crossword-container">
+          <div id="crosswordGrid" class="crossword-grid"></div>
+        </div>
+
+        <div class="clues-container">
+          <div class="clues-section">
+            <h3>Across</h3>
+            <div id="acrossClues"></div>
+          </div>
+          <div class="clues-section">
+            <h3>Down</h3>
+            <div id="downClues"></div>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button id="checkCrosswordBtn" class="btn btn--primary">
+            Check Answers
+          </button>
+          <button id="clearCrosswordBtn" class="btn btn--secondary">
+            Clear Grid
+          </button>
+        </div>
+        <div id="crosswordFeedback" class="feedback hidden"></div>
+      </div>
+    </div>
+
+    <!-- ==================== EMOJI FLIP GAME PAGE ==================== -->
+    <div id="emojiPage" class="page game-page hidden">
+      <div class="card">
+        <div class="instructions">🎴 Match all the emoji pairs!</div>
+        <div class="progress">
+          <span id="emojiMoves">Moves: 0</span> |
+          <span id="emojiMatches">Matches: 0/8</span>
+        </div>
+        <div id="emojiBoard" class="emoji-board"></div>
+      </div>
+    </div>
+
+    <!-- ==================== WORD SEARCH GAME PAGE ==================== -->
+    <div id="wordSearchPage" class="page game-page hidden">
+      <div class="card">
+        <div class="instructions">🔍 Tap each letter of the word in order!</div>
+        <div class="progress">
+          <span id="wordsFound">Found: 0/5</span>
+        </div>
+
+        <div class="words-to-find">
+          <h3 style="margin-bottom: 16px">Words to Find:</h3>
+          <div id="wordsList" class="words-list"></div>
+        </div>
+
+        <div id="wordSearchGrid" class="word-search-grid"></div>
+
+        <div
+          style="
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+          "
+        >
+          <button id="clearSelectionBtn" class="btn btn--secondary btn--small">
+            Clear Selection
+          </button>
+          <button id="submitWordBtn" class="btn btn--primary btn--small">
+            Submit Word
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== COMPLETION PAGE ==================== -->
+    <div id="completionPage" class="page hidden">
+      <div class="card">
+        <h2 class="completion-message">🎉 Congratulations! 🎉</h2>
+        <p id="completionText" style="font-size: 18px; margin: 24px 0">
+          You've completed the game!
+        </p>
+        <div class="number-reveal" id="revealedNumber">3</div>
+        <p style="margin: 16px 0">Remember this number!</p>
+        <button id="backToSelectionBtn" class="btn btn--primary">
+          Back to Games
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== FINAL CODE REVEAL PAGE ==================== -->
+    <div id="finalCodePage" class="page hidden">
+      <div class="card" style="text-align: center">
+        <h1
+          style="
+            font-size: 32px;
+            color: var(--color-primary);
+            margin-bottom: 24px;
+          "
+        >
+          🎉 Amazing Work! 🎉
+        </h1>
+        <p style="font-size: 24px; margin-bottom: 32px; font-weight: 600">
+          Aliva your code is:
+        </p>
+        <div
+          style="
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--color-primary);
+            letter-spacing: 8px;
+            margin: 32px 0;
+          "
+          id="finalCode"
+        >
+          3579
+        </div>
+        <p
+          style="
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            margin-top: 32px;
+          "
+        >
+          You've completed all the puzzles! 🎊
+        </p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
